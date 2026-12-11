@@ -1,0 +1,24 @@
+[Unit]
+Description=BIZON GPU thermal sensor collector
+After=nvidia-persistenced.service
+
+[Service]
+Type=exec
+User=root
+ExecStart=/usr/bin/python3 -I /opt/bizon-gpu-thermals/collector.py
+Restart=on-failure
+RestartSec=3
+RuntimeDirectory=bizon-gpu-thermals
+RuntimeDirectoryMode=0755
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target

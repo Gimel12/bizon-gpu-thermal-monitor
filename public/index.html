@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101315">
+  <title>GPU thermal monitor · BIZON</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><strong>BIZON</strong><span class="brandline"></span><span>Telemetry</span></div>
+    <div id="connection" class="status-pill" role="status"><i></i><span>Connecting</span></div>
+  </div></header>
+  <main>
+    <section class="intro"><div><h1>GPU thermal monitor<span>.</span></h1><p id="host-info">Connecting to GPU sensors…</p></div>
+      <div class="last"><span>Last sample</span><time id="sample-time">—</time></div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <section class="summary" aria-label="System overview">
+      <div class="metric"><div class="metric-label"><span class="icon" data-icon="thermometer"></span>Hottest die</div><div class="metric-value"><strong id="highest">—</strong><small id="highest-unit"></small><span class="metric-tag" id="highest-slot"></span></div></div>
+      <div class="metric"><div class="metric-label"><span class="icon" data-icon="activity"></span>Hardware thermal slowdown</div><div class="metric-value status-value" id="hw-state">—</div></div>
+      <div class="metric"><div class="metric-label"><span class="icon" data-icon="bolt"></span>Total board power</div><div class="metric-value"><strong id="power-total">—</strong><small id="power-unit"></small></div></div>
+    </section>
+    <section aria-labelledby="slots-heading"><div class="section-head"><h2 id="slots-heading">GPUs</h2><span class="section-note" id="report-count"></span></div><div id="slots" class="cards"></div></section>
+    <section class="history" aria-labelledby="trend-heading">
+      <div class="chart-head"><div><h2 id="trend-heading">Sensor history</h2><p id="chart-description">Readings in degrees Celsius</p></div><div class="select-wrap"><label for="slot-select">GPU</label><select id="slot-select"><option value="all">All GPUs</option></select></div></div>
+      <div class="chart-controls"><div class="switches sensors" role="group" aria-label="History metric"><button type="button" data-sensor="hotspot" aria-pressed="true">Die hotspot</button><button type="button" data-sensor="core" aria-pressed="false">GPU average</button><button type="button" data-sensor="vram" aria-pressed="false">VRAM temp</button><button type="button" data-sensor="gpu_clock_mhz" aria-pressed="false">GPU clock</button><button type="button" data-sensor="memory_clock_mhz" aria-pressed="false">VRAM clock</button></div><div class="switches windows" role="group" aria-label="Time span"><button type="button" data-range="1" aria-pressed="false">1 min</button><button type="button" data-range="5" aria-pressed="true">5 min</button><button type="button" data-range="15" aria-pressed="false">15 min</button></div></div>
+      <div class="plot"><canvas id="chart" tabindex="0" aria-label="Sensor history chart. Use the left and right arrow keys to inspect samples."></canvas><div id="chart-empty">Waiting for temperature readings</div><div id="tooltip" hidden></div></div>
+      <div id="legend" class="legend"></div>
+    </section>
+  </main>
+</body>
+</html>

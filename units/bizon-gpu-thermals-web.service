@@ -1,0 +1,26 @@
+[Unit]
+Description=BIZON live GPU temperature dashboard
+Wants=network-online.target bizon-gpu-thermals-collector.service
+After=network-online.target bizon-gpu-thermals-collector.service
+
+[Service]
+Type=exec
+Environment=BIZON_BIND=127.0.0.1
+ExecStart=/usr/bin/python3 -I /opt/bizon-gpu-thermals/server.py --bind ${BIZON_BIND} --port 8765
+Restart=on-failure
+RestartSec=4
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target
